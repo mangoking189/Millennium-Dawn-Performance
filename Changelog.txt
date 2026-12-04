@@ -1421,6 +1421,13 @@ Localization:
  - [UKR] Changed some localisation for Helicopter and Aircraft modules.
 
 Performance:
+ - AI template and equipment selection now refresh every 21 days instead of 14, reducing repeated design evaluations.
+ - AI air priorities now refresh every 21 days instead of 14, reducing repeated air-priority scoring.
+ - AI role assignment now refreshes every 96 hours instead of 72, reducing repeated role recomputation.
+ - AI supply motorization now updates every 96 hours instead of 72, and supply bottleneck scans every 300 hours instead of 240.
+ - AI equipment-market evaluation now runs every 21 days instead of 16.
+ - AI convoy-count cache rebuilds now run every 36 hours instead of 28.
+ - AI research weights now refresh every 28 days instead of 20.
  - Reduced save size by omitting empty missile inventories (Issue #7084).
  - Space model tooltips now use the production and launch stats instead of saving a second copy.
  - Reduced the temporary civil-war country tag pool from 75 to 50 to reduce save data (Issue #7085).
