@@ -52,10 +52,7 @@ productivity_growth_controlled_display_effect = {
 			}
 			else = {
 				multiply = productivity_state_var
-				divide = {
-					value = global.average_world_productivity
-					clamp = { min = 100 max = 10000 }
-				}
+				divide = productivity_growth_average_floor
 			}
 		}
 	}
@@ -107,6 +104,12 @@ update_employment_productivity_output_dynamic_modifier = {
 
 		set_variable = { last_productivity_check = overall_productivity }
 		set_variable = { last_industrial_complex_total = industrial_complex_total }
+		set_temp_variable = {
+			employment_productivity_center = {
+				value = global.productivity_center
+				clamp = { min = 1000 max = 100000000 }
+			}
+		}
 
 		#this section calculates the employment level assuming that all factories you receive from trade, leasing and other sources are at 100% employment
 		if = {
@@ -114,7 +117,7 @@ update_employment_productivity_output_dynamic_modifier = {
 			set_variable = {
 				construction_speed_output_var = {
 					value = overall_productivity
-					divide = { value = global.productivity_center clamp = { min = 1000 max = 100000000 } }
+					divide = employment_productivity_center
 					multiply = {
 						value = industrial_complex_total
 						multiply = civilian_factories_manpower_fulfillment
@@ -143,7 +146,7 @@ update_employment_productivity_output_dynamic_modifier = {
 			set_variable = {
 				military_factories_output_var = {
 					value = overall_productivity
-					divide = { value = global.productivity_center clamp = { min = 1000 max = 100000000 } }
+					divide = employment_productivity_center
 					multiply = {
 						value = military_factory_total
 						multiply = military_factories_manpower_fulfillment
@@ -172,7 +175,7 @@ update_employment_productivity_output_dynamic_modifier = {
 			set_variable = {
 				dockyards_output_var = {
 					value = overall_productivity
-					divide = { value = global.productivity_center clamp = { min = 1000 max = 100000000 } }
+					divide = employment_productivity_center
 					multiply = {
 						value = naval_factory_total
 						multiply = naval_factories_manpower_fulfillment
@@ -199,7 +202,7 @@ update_employment_productivity_output_dynamic_modifier = {
 		set_variable = {
 			agriculture_district_output_var = {
 				value = overall_productivity
-				divide = { value = global.productivity_center clamp = { min = 1000 max = 100000000 } }
+				divide = employment_productivity_center
 				add = -1
 				multiply = {
 					value = modifier@production_speed_agriculture_district_factor
@@ -219,7 +222,7 @@ update_employment_productivity_output_dynamic_modifier = {
 		set_variable = {
 			productivity_tax_effect_display = {
 				value = overall_productivity
-				divide = { value = global.productivity_center clamp = { min = 1000 max = 100000000 } }
+				divide = employment_productivity_center
 				add = -1
 			}
 		}
@@ -228,6 +231,15 @@ update_employment_productivity_output_dynamic_modifier = {
 
 productivity_growth_effect = {
 	productivity_growth_country_display_effect = yes
+	if = {
+		limit = { NOT = { check_variable = { productivity_growth_scaled > 0 } } }
+		set_temp_variable = {
+			productivity_growth_average_floor = {
+				value = global.average_world_productivity
+				clamp = { min = 100 max = 10000 }
+			}
+		}
+	}
 
 	#scales productivity growth based on comparison with global average and adds it to state productivity
 	every_controlled_state = {
