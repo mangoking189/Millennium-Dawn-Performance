@@ -231,10 +231,13 @@ update_employment_productivity_output_dynamic_modifier = {
 
 productivity_growth_effect = {
 	productivity_growth_country_display_effect = yes
-	set_temp_variable = {
-		productivity_growth_average_floor = {
-			value = global.average_world_productivity
-			clamp = { min = 100 max = 10000 }
+	if = {
+		limit = { NOT = { check_variable = { productivity_growth_scaled > 0 } } }
+		set_temp_variable = {
+			productivity_growth_average_floor = {
+				value = global.average_world_productivity
+				clamp = { min = 100 max = 10000 }
+			}
 		}
 	}
 
