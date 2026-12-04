@@ -1029,33 +1029,33 @@
 	NDefines.NAI.NUM_SILOS_PER_DOCKYARDS = 0.03
 
 	-- AI Refresh Frequency — reduce expensive periodic checks for 200+ nation mod
-	NDefines.NAI.DAYS_BETWEEN_CHECK_BEST_TEMPLATE = 14 -- 7; 2x less frequent template re-evaluation
-	NDefines.NAI.DAYS_BETWEEN_CHECK_BEST_EQUIPMENT = 14 -- 7; 2x less frequent equipment re-evaluation
-	NDefines.NAI.DAYS_BETWEEN_AIR_PRIORITIES_UPDATE = 14 -- 4; less frequent than vanilla to reduce CPU load
+	NDefines.NAI.DAYS_BETWEEN_CHECK_BEST_TEMPLATE = 21 -- 7 vanilla; 3x less frequent template re-evaluation
+	NDefines.NAI.DAYS_BETWEEN_CHECK_BEST_EQUIPMENT = 21 -- 7 vanilla; 3x less frequent equipment re-evaluation
+	NDefines.NAI.DAYS_BETWEEN_AIR_PRIORITIES_UPDATE = 21 -- 4 vanilla; less frequent to reduce CPU load
 
 	-- AI Combat Responsiveness — slower than vanilla; these hot-path checks cost real CPU per tick for little AI gain on a 200+ nation mod
-	NDefines.NAI.HOURS_BETWEEN_ENCIRCLEMENT_DISCOVERY = 96 -- 72; per-army province scan, eased ~1.5x
-	NDefines.NAI.AI_UPDATE_ROLES_FREQUENCY_HOURS = 72 -- 48
-	NDefines.NAI.UPDATE_SUPPLY_MOTORIZATION_FREQUENCY_HOURS = 72 -- 52
-	NDefines.NAI.UPDATE_SUPPLY_BOTTLENECKS_FREQUENCY_HOURS = 240 -- 168
+	NDefines.NAI.HOURS_BETWEEN_ENCIRCLEMENT_DISCOVERY = 120 -- 72 vanilla; reduces repeated per-army province scans
+	NDefines.NAI.AI_UPDATE_ROLES_FREQUENCY_HOURS = 96 -- 48 vanilla; fewer role reevaluations
+	NDefines.NAI.UPDATE_SUPPLY_MOTORIZATION_FREQUENCY_HOURS = 96 -- 52 vanilla; fewer supply motorization checks
+	NDefines.NAI.UPDATE_SUPPLY_BOTTLENECKS_FREQUENCY_HOURS = 360 -- 168 vanilla; slower bottleneck rescans
 
 	-- AI Periodic Recalc — slowed past vanilla; periodic re-evaluation that barely changes between ticks
-	NDefines.NAI.EQUIPMENT_MARKET_UPDATE_FREQUENCY_DAYS = 16 -- 11
-	NDefines.NAI.AIFC_UPDATE_FREQUENCY_DAYS = 8 -- 5; force-concentration logic, perf-sensitive
-	NDefines.NAI.AI_CONVOY_COUNT_CACHE_REBUILD_INTERVAL_HOURS = 28 -- 20
-	NDefines.NAI.CONVOY_RAIDING_TARGET_RECALC_DAYS = 22 -- 15
-	NDefines.NAI.STRIKE_FORCE_TARGET_RECALC_DAYS = 8 -- 5
-	NDefines.NAI.AI_NAVAL_GOALS_UPDATE_FREQUENCY_DAYS = 10 -- 7
-	NDefines.NAI.AI_OBJECTIVE_DEFAULT_TARGET_RECALC_DAYS = 8 -- 5
+	NDefines.NAI.EQUIPMENT_MARKET_UPDATE_FREQUENCY_DAYS = 24 -- 11 vanilla; fewer market AI passes
+	NDefines.NAI.AIFC_UPDATE_FREQUENCY_DAYS = 12 -- 5 vanilla; fewer force-concentration passes
+	NDefines.NAI.AI_CONVOY_COUNT_CACHE_REBUILD_INTERVAL_HOURS = 36 -- 20 vanilla; fewer convoy recounts
+	NDefines.NAI.CONVOY_RAIDING_TARGET_RECALC_DAYS = 30 -- 15 vanilla; fewer raiding target scans
+	NDefines.NAI.STRIKE_FORCE_TARGET_RECALC_DAYS = 12 -- 5 vanilla; fewer strike-force target scans
+	NDefines.NAI.AI_NAVAL_GOALS_UPDATE_FREQUENCY_DAYS = 14 -- 7 vanilla; fewer naval goal updates
+	NDefines.NAI.AI_OBJECTIVE_DEFAULT_TARGET_RECALC_DAYS = 12 -- 5 vanilla; fewer objective target scans
 
 	-- Raid Interface — throttle per-hour/per-frame raid target evaluation to cut map-icon refresh cost
-	NDefines.NRaids.MAX_STATE_TARGETS_TO_EVALUATE_PER_HOUR = 15 -- 50
-	NDefines.NRaids.MAX_TARGETS_TO_UPDATE_PER_FRAME = 25 -- 100
+	NDefines.NRaids.MAX_STATE_TARGETS_TO_EVALUATE_PER_HOUR = 10 -- 50 vanilla; tighter hourly raid target budget
+	NDefines.NRaids.MAX_TARGETS_TO_UPDATE_PER_FRAME = 15 -- 100 vanilla; tighter per-frame raid UI update budget
 
 	-- AI Research Stuff
 	-- See common/ai_focuses/README.md for more diligent information about the research weights
 	NDefines.NAI.RESEARCH_WEIGHT_TRUNCATION_THRESHOLD = 0.5 -- Reduced this from 0.75
-	NDefines.NAI.RESEARCH_DAYS_BETWEEN_WEIGHT_UPDATE = 20 -- 7
+	NDefines.NAI.RESEARCH_DAYS_BETWEEN_WEIGHT_UPDATE = 30 -- 7 vanilla; fewer research weight recalculations
 	NDefines.NAI.MAX_AHEAD_RESEARCH_PENALTY = 4 -- 2 --Buffing to double so it penalizes more
 	NDefines.NAI.RESEARCH_BASE_DAYS = 350 -- 60
 	NDefines.NAI.RESEARCH_YEARS_BEHIND_FACTOR = 0.30 -- Try to stay on the cutting edge where possible
