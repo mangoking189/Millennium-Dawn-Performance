@@ -1031,7 +1031,7 @@
 	-- AI Refresh Frequency — reduce expensive periodic checks for 200+ nation mod
 	NDefines.NAI.DAYS_BETWEEN_CHECK_BEST_TEMPLATE = 21 -- 7; 3x less frequent template re-evaluation
 	NDefines.NAI.DAYS_BETWEEN_CHECK_BEST_EQUIPMENT = 21 -- 7; 3x less frequent equipment re-evaluation
-	NDefines.NAI.DAYS_BETWEEN_AIR_PRIORITIES_UPDATE = 21 -- 4; 3x less frequent than vanilla to reduce CPU load
+	NDefines.NAI.DAYS_BETWEEN_AIR_PRIORITIES_UPDATE = 21 -- 4; lower CPU load than vanilla
 
 	-- AI Combat Responsiveness — slower than vanilla; these hot-path checks cost real CPU per tick for little AI gain on a 200+ nation mod
 	NDefines.NAI.HOURS_BETWEEN_ENCIRCLEMENT_DISCOVERY = 96 -- 72; per-army province scan, eased ~1.5x
