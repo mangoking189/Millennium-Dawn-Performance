@@ -1421,6 +1421,7 @@ Localization:
  - [UKR] Changed some localisation for Helicopter and Aircraft modules.
 
 Performance:
+ - Raised the attached-wing order refresh interval from 1 to 5 days to reduce repeated order processing.
  - Reduced save size by omitting empty missile inventories (Issue #7084).
  - Space model tooltips now use the production and launch stats instead of saving a second copy.
  - Reduced the temporary civil-war country tag pool from 75 to 50 to reduce save data (Issue #7085).
